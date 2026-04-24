@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💖</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ffd6e0, #e0c3fc);
+    font-family: 'Comic Sans MS', cursive;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+h1 {
+    font-size: 2.5em;
+    color: #ff6f91;
+}
+
+h2 {
+    color: #ff8fab;
+}
+
+#text {
+    margin-top: 15px;
+    font-size: 1.3em;
+    color: #444;
+    min-height: 60px;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border-radius: 30px;
+    border: none;
+    background: #fff;
+    color: #ff6f91;
+    font-size: 1.1em;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+/* kucing */
+.cat {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    font-size: 90px;
+    transition: 0.5s;
+}
+
+/* hati dari kucing */
+.cat-heart {
+    position: absolute;
+    font-size: 25px;
+    animation: floatUp 3s linear forwards;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-150px); opacity: 0; }
+}
+
+/* bubble */
+.bubble {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: float 10s infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+
+/* hati background */
+.heart {
+    position: absolute;
+    animation: floatUp2 5s linear infinite;
+}
+
+@keyframes floatUp2 {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Happy Birthday 🎂</h1>
+    <h2>Tirta Kusuma 💖</h2>
+
+    <div id="text"></div>
+
+    <button onclick="start()">🎁 pencet aku dong</button>
+</div>
+
+<!-- kucing -->
+<div class="cat" id="cat">🐱</div>
+
+<audio id="music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+</audio>
+
+<script>
+// teks
+let message = [
+    "halooo sayangkuuu 🥺💖",
+    "hari ini spesial banget yaa 🎉",
+    "karena kamu lahir ke dunia ini 🤍",
+    "aku beruntung banget punya kamu 🫶",
+    "semoga kamu selalu bahagia ya ✨",
+    "aku sayang banget sama kamu 💕"
+];
+
+let i = 0, j = 0;
+
+function typeEffect() {
+    if (i < message.length) {
+        if (j < message[i].length) {
+            document.getElementById("text").innerHTML += message[i].charAt(j);
+            j++;
+            setTimeout(typeEffect, 50);
+        } else {
+            document.getElementById("text").innerHTML += "<br>";
+            i++; j = 0;
+            setTimeout(typeEffect, 500);
+        }
+    }
+}
+
+function start() {
+    document.getElementById("music").play();
+    typeEffect();
+    bubbles();
+    hearts();
+    showCat();
+}
+
+// kucing + hati
+function showCat() {
+    let cat = document.getElementById("cat");
+    cat.style.transform = "translateX(-50%) scale(1.2)";
+
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.classList.add("cat-heart");
+        heart.innerHTML = "💖";
+
+        heart.style.left = (window.innerWidth/2) + "px";
+        heart.style.bottom = "80px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{ heart.remove(); }, 3000);
+    }, 500);
+}
+
+// bubble
+function bubbles() {
+    for (let i = 0; i < 20; i++) {
+        let b = document.createElement("div");
+        b.classList.add("bubble");
+        b.style.width = b.style.height = (Math.random()*60+20) + "px";
+        b.style.left = Math.random()*100 + "vw";
+        b.style.background = "rgba(255,255,255,0.4)";
+        document.body.appendChild(b);
+    }
+}
+
+// hati background
+function hearts() {
+    setInterval(() => {
+        let h = document.createElement("div");
+        h.classList.add("heart");
+        h.innerHTML = "💗";
+        h.style.left = Math.random()*100 + "vw";
+        h.style.fontSize = (Math.random()*20+15)+"px";
+        document.body.appendChild(h);
+
+        setTimeout(()=>{ h.remove(); }, 5000);
+    }, 400);
+}
+</script>
+
+</body>
+  </html>
